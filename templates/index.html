@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html>
 <head>
-	<title>music recommend</title>
+	<title>MUSIC RECOMMEND</title>
 	<link rel="stylesheet" type="text/css" href="{{url_for('static', filename='style.css')}}">
 	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6" crossorigin="anonymous">
 </head>
-<body style="background-color: #edffec;">
+<body style="background-color: #191918;">
 
 	<div class="title">
 		<h1 class="display-4">Select Language</h1>
 	</div>
 
 	<form action="{{url_for('choose_singer')}}" method="POST">
-		<label><input type="radio" name="language" value="punjabi" checked="true"><div class="box">punjabi</div></label>
-		<label><input type="radio" name="language" value="english"><div class="box">english</div></label>
+		<label><input type="radio" name="language" value="Tamil" checked="true"><div class="box">Tamil</div></label>
+		<label><input type="radio" name="language" value="English"><div class="box">English</div></label>
 		<br>
-		<label><input type="radio" name="language" value="hindi"><div class="box">hindi</div></label>
-		<label><input type="radio" name="language" value="western"><div class="box">western</div></label>
+		<label><input type="radio" name="language" value="Hindi"><div class="box">Hindi</div></label>
+		<label><input type="radio" name="language" value="Malayalam"><div class="box">Malayalam</div></label>
 
 		<br>
 		<input type="submit" name="btn" value="next" class="btn btn-outline-success btn-lg">
