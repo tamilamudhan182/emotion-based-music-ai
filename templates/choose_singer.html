@@ -14,8 +14,14 @@
     <p class="text-light text-center">Your emotion will be detected and matched with songs from your favorite artist.</p>
     <p class="text-light text-center">KEEP YOUR FINGER ON THE SENSOR</p>
 
-    <form action="{{ url_for('emotion_detect') }}" method="POST" class="text-center mt-4">
-
+    <form id="singerForm" action="{{ url_for('emotion_detect') }}" method="POST" class="text-center mt-4">
+      
+      <!-- Webcam Video element -->
+      <div class="mb-3 d-flex justify-content-center">
+        <video id="video" width="320" height="240" autoplay style="border: 2px solid green; border-radius: 10px;"></video>
+      </div>
+      <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+      <input type="hidden" name="image" id="image">
       {% if data == "Tamil" %}
         <h2 class="text-warning">🎵 Tamil Singers</h2>
         <div class="row justify-content-center">
@@ -67,7 +73,7 @@
         <input type="text" name="singer" class="form-control form-control-lg mb-3" placeholder="Type singer name here" required>
       {% endif %}
 
-      <button type="submit" class="btn btn-outline-success btn-lg mt-4">Next</button>
+      <button type="button" id="captureBtn" class="btn btn-outline-success btn-lg mt-4">Capture & Next</button>
     </form>
 
     <footer class="text-light text-center mt-5">
@@ -75,5 +81,59 @@
     </footer>
   </div>
 
+  <script>
+    const video = document.getElementById('video');
+    const canvas = document.getElementById('canvas');
+    const imageInput = document.getElementById('image');
+    const captureBtn = document.getElementById('captureBtn');
+    const singerForm = document.getElementById('singerForm');
+
+    // Disable button until video is ready
+    captureBtn.disabled = true;
+
+    // Get access to the camera
+    if(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+        navigator.mediaDevices.getUserMedia({ video: true }).then(function(stream) {
+            video.srcObject = stream;
+            video.play();
+            // Enable button once video starts playing
+            video.onloadedmetadata = function(e) {
+                captureBtn.disabled = false;
+            };
+        }).catch(function(err) {
+            console.error("Error accessing webcam: ", err);
+            alert("Camera Error: Please make sure your camera is connected and you have allowed camera permissions in your browser.");
+        });
+    } else {
+        alert("Your browser does not support webcam access.");
+    }
+
+    captureBtn.addEventListener('click', function() {
+        if (!video.srcObject) {
+            alert("Please wait for your camera to turn on.");
+            return;
+        }
+        try {
+            // Draw the video frame to the canvas
+            const context = canvas.getContext('2d');
+            context.drawImage(video, 0, 0, 320, 240);
+            
+            // Convert to base64 string
+            const dataURL = canvas.toDataURL('image/jpeg');
+            imageInput.value = dataURL;
+
+            // Provide visual feedback
+            captureBtn.innerHTML = "Processing...";
+            captureBtn.disabled = true;
+
+            // Submit the form
+            singerForm.submit();
+        } catch(e) {
+            alert("Error taking picture: " + e.message);
+            captureBtn.disabled = false;
+            captureBtn.innerHTML = "Capture & Next";
+        }
+    });
+  </script>
 </body>
 </html>
